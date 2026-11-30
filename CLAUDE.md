@@ -18,6 +18,8 @@ Always work on a git worktree, not the main repository.
      vignette(s) in `vignettes/`
    - Keep it short: people read it without AI. Document what users need,
      not every detail; prefer editing existing text to adding sections
+   - Non-obvious details and decisions go in a short code comment where
+     they matter, not in user documentation
 7. **Test** - Run `devtools::test()`
 8. **Verify behaviour** - Check each success criterion against real output
    (run the generated code, render, inspect the result). Use only example or

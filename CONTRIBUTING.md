@@ -115,7 +115,10 @@ changes were made and place the resulting HTML files in the
 Keep the documentation short and easy to scan. Describe what users
 need, not every detail. This applies especially to text written with AI
 tools, which tend to write a lot. The documentation must stay usable
-without AI; if it is too long, people stop reading it.
+without AI; if it is too long, people stop reading it. Non-obvious
+implementation details and decisions (e.g., why a workaround is needed)
+belong in a short code comment where they matter, not in the user
+documentation.
 
 If all checks and tests pass and the documentation is up to date, then
 push the commits to the GitHub repository.
