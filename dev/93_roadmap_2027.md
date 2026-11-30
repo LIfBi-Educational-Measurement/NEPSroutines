@@ -136,23 +136,24 @@ the systematic fixture work follows in WP 2.1.
 
 **WP 1.1: Report output correctness** (due 2027-01-15)
 
-Status: planned
+Status: in progress (only #152 open)
 
-- #131 Wright map footnote hardcodes "Table 5"
-- #142 `TblCode()` does not define the Rasch model
-- #154 sum-0 cell in `steps_analysis()` ignores `digits`
+- #131 Wright map footnote hardcodes "Table 5" (done in #182)
+- #142 `TblCode()` does not define the Rasch model (done in #186)
+- #154 sum-0 cell in `steps_analysis()` ignores `digits` (done in #187)
 - #189 `TblDif()` and `TblCode()` misread numbers of 10 or more (found in
-  the audit after #154)
+  the audit after #154; done in #190)
 - #152 `TblCode()` `tam.fit()` mismatch, plus the "Monte Carlo" wording in
   `vignettes/dimensionality_analyses.Rmd`; regenerating the stale ex2
-  fixtures is split out as #179 (WP 2.1)
+  fixtures is split out as #179 (WP 2.1). PR #192 waits for review
 - #177 printed IRT summary still says "within dichotomous items" for the
   percentage of correct responses, which also covers polytomous items since
-  v1.3.0
+  v1.3.0 (done in #196)
 - #194 printed IRT summary: aQ3 summary and items flagged by aQ3 of at least
   .20 or rit < .20, with fixed cut-offs (split out of #177; done in #193)
 - #212 warning "number of rows of result is not a multiple of vector length"
-  in the distractor analysis (`cbind()` of correct responses and distractors)
+  in the distractor analysis (`cbind()` of correct responses and distractors;
+  done in #219)
 - Printed output of the analysis functions reworked by j-welling: headings,
   bold (sub)headings and explanations in `irt_analysis()`, `dif_analysis()`,
   `dis_analysis()`, `dim_analysis()` and the missing-value analyses (#193,
@@ -160,11 +161,11 @@ Status: planned
   as plain text in knitted documents (#205; done).
 - Add a `NEWS.md`, with earlier versions taken from the existing GitHub
   release notes. Needed for the v1.3.1 release checklist; the GitHub release
-  text is copied from it (`CONTRIBUTING`, #180).
+  text is copied from it (`CONTRIBUTING`, #180). Done in #202.
 - Restore the `Date:` field in `DESCRIPTION` (removed in #141) and add the
   missing author to `inst/CITATION`, which lists only four of the five
   authors in `DESCRIPTION`. Without `Date:`, `citation("NEPSroutines")`
-  prints no year.
+  prints no year. Done in #203.
 
 **Changes to `CONTRIBUTING`**: done in #180 (checklist link, code freeze,
 `Date:` and authors in step 1, release notes from `NEWS.md`).
@@ -181,24 +182,30 @@ Status: planned
 Status: planned
 
 - #113 `Import()` `rename` validation
-- #136 `prepare_facets()` with negative values
+- #136 `prepare_facets()` with negative values, plus clear errors for a
+  single DIF group and `dif_threshold` <= 0 (scope extended in the issue)
 - #160 unnamed `position` vector with grouping in `mvi_analysis()`
 - #161 warn when response codes are not covered by `mvs`
 - #139 DIF with factor variables
 
 **WP 1.3: Docs and housekeeping** (due 2027-03-05)
 
-Status: planned
+Status: in progress
 
-- #162 data preparation in the example scripts (j-welling is working on it)
+- #162 data preparation in the example scripts (done in #184)
 - #185 how to prepare the school variable, in the `prepare_data` vignette
-  and the example scripts `dat1` and `dat2` (tgnambs)
+  and the example scripts `dat1` and `dat2` (tgnambs); proposal in the
+  issue, waiting for j-welling and tgnambs
 - #167 update README
 - #124 add SK and RS missing types (as decided)
-- #129 fix the `survey_paper.bib` template: corrections with sources in a
+- #129 fix `survey_paper.bib` (PRs #217, #220): corrections with sources in a
   PR, approved by the co-authors (as decided)
 - #195 outdated `TblPars()` footnote on percent correct for polytomous
-  items, which never prints (as decided; found in the review of #177)
+  items, which never prints (as decided; found in the review of #177; done
+  in #218)
+- Documentation check: guideline for short documentation (#221), `dev/`
+  clean-up (#222) and wrong names in the vignettes (#223) done; proposals
+  for `CONTRIBUTING` in #224, waiting for j-welling
 
 **Release v1.3.2** (2027-03-05 to 2027-03-19)
 
