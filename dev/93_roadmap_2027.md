@@ -159,23 +159,15 @@ Status: planned
   #197, #198, #201, #209, #214; done). Bold headings use `cli`, so they print
   as plain text in knitted documents (#205; done).
 - Add a `NEWS.md`, with earlier versions taken from the existing GitHub
-  release notes. Needed for the v1.3.1 release checklist. Copying the GitHub
-  release text from it is part of the proposed `CONTRIBUTING` changes (see
-  below), which the admins agree on before v1.3.1.
+  release notes. Needed for the v1.3.1 release checklist; the GitHub release
+  text is copied from it (`CONTRIBUTING`, #180).
 - Restore the `Date:` field in `DESCRIPTION` (removed in #141) and add the
   missing author to `inst/CITATION`, which lists only four of the five
   authors in `DESCRIPTION`. Without `Date:`, `citation("NEPSroutines")`
   prints no year.
 
-**Proposed changes to `CONTRIBUTING`** (separate PR, due before v1.3.1)
-
-- The release workflow in `CONTRIBUTING.Rmd` and `CONTRIBUTING.md` is
-  maintained by the admins. The changes the release checklist relies on are
-  proposed in a separate PR for the admins to review: a link to the
-  checklist and copying it into the milestone or a release-prep issue, a
-  code freeze, adding or updating `Date:` and adding new authors to both
-  `DESCRIPTION` and `inst/CITATION` in step 1, and release notes copied from
-  `NEWS.md` in step 5. Until it is merged, `CONTRIBUTING.md` applies.
+**Changes to `CONTRIBUTING`**: done in #180 (checklist link, code freeze,
+`Date:` and authors in step 1, release notes from `NEWS.md`).
 
 **Release v1.3.1** (2027-01-15 to 2027-01-29)
 
