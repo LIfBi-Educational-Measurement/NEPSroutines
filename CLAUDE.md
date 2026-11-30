@@ -16,6 +16,10 @@ Always work on a git worktree, not the main repository.
    - User-facing changes (new/renamed/removed function arguments, changed
      defaults or output) must also be carried over into the affected
      vignette(s) in `vignettes/`
+   - Keep it short: people read it without AI. Document what users need,
+     not every detail; prefer editing existing text to adding sections
+   - Non-obvious details and decisions go in a short code comment where
+     they matter, not in user documentation
 7. **Test** - Run `devtools::test()`
 8. **Verify behaviour** - Check each success criterion against real output
    (run the generated code, render, inspect the result). Use only example or
@@ -30,7 +34,7 @@ Always work on a git worktree, not the main repository.
     - Success criteria: met, re-checked independently where feasible
     - Correctness: bugs, edge cases, other places with the same problem
     - Simplicity: no unnecessary verbosity, duplication or
-      over-engineering; reasonably efficient
+      over-engineering in code or documentation; reasonably efficient
     - Safety: no secrets, absolute paths or real NEPS data
 11. **Commit & PR** - Commit changes and create a pull request. The PR
     description lists the success criteria and how each was verified.

@@ -270,6 +270,14 @@ External documentation is implemented via vignettes using simulated
 data. Major functions and features should be explained in the
 corresponding vignette.
 
+Keep the documentation short and easy to scan. Describe what users
+need, not every detail. This applies especially to text written with AI
+tools, which tend to write a lot. The documentation must stay usable
+without AI; if it is too long, people stop reading it. Non-obvious
+implementation details and decisions (e.g., why a workaround is needed)
+belong in a short code comment where they matter, not in the user
+documentation.
+
 ### Dependency Workflow
 
 When adding a new package dependency:
