@@ -14,8 +14,8 @@ roles:
 
 - **Admin**: They have full access, may add new contributors, set branch
   protection rules, and change the settings. Currently, this corresponds
-  to `j-welling` and `tgnambs`. They are the only persons who may bypass
-  branch protection rules (see section *Branches*).
+  to `j-welling` and `tgnambs`. They additionally may bypass branch
+  protection rules (see section *Branches*).
 
 - **Writer**: They can read, write, and clone the project, as well as
   create and manage issues and pull requests. Currently, this
@@ -45,7 +45,7 @@ protected by the following **protection rules**:
 2.  The pull request needs to be reviewed and approved by at least one
     other person.
 
-3.  Only the **admins** can bypass these rules.
+3.  Only the **admins** and selected persons can bypass these rules.
 
 Changes are implemented using **extra branches**. Please use the
 following workflow:
@@ -94,7 +94,8 @@ When all changes are implemented and committed, please verify if
 
 - the code is correct and does what it is supposed to do,
 
-- the documentation (including vignettes) is up to date, and
+- the documentation including vignettes and example scripts is up to
+  date, and
 
 - all checks and tests pass.
 
@@ -105,6 +106,11 @@ devtools::document()
 devtools::test()
 devtools::check()
 ```
+
+Vignettes (in `vignettes/`) and example scripts (in `inst/examples/`)
+need to be changed manually. Please render the example scripts if any
+changes were made and place the resulting HTML files in the
+`inst/examples/` folder.
 
 If all checks and tests pass and the documentation is up to date, then
 push the commits to the GitHub repository.
@@ -122,45 +128,78 @@ reviews to the pull request. The **admins** will merge the pull request
 to the `main` branch using `squash commits`.
 
 Please note that the **admins** will not test your code but rather just
-shortly check if the code contradicts any previous changes. The
+shortly check if the code contradicts any previous changes. ***The
 responsibility of your code and its functionality within the package
-lies with you.
+lies with you.***
 
 ## Release Workflow
 
 Creating new releases is pretty easy. The most important and time
-consuming part is to test whether everything works well.
+consuming parts are to update the documentation and to test whether
+everything works well.
 
 Generally, new releases should be only created by the **admins**. If the
 **admins** are unavailable and a new release is indispensable, other
 contributors may create a release as well.
 
-### Checks and Tests
+Before every release, work through the [release
+checklist](dev/94_release_checklist.md). Copy it into the release
+milestone or a release-prep issue and tick the items there.
 
-At the moment, testing is done manually by comparing the results of the
-current version to results of the previous version using example NEPS
-data. In the future, automatic tests based on simulated data shall
-replace the manual tests. If bugs are found, they are fixed using the
-usual procedure using branches and pull requests.
+**Code freeze:** during the code freeze (from the freeze date in the
+current roadmap in `dev/` until the release), only fixes found by the
+release checklist are merged into `main`. Work for the next release
+stays on its branches until after the release.
 
-Once all results are reproduced, please update the documentation and run
-all automatic tests and checks using the following commands:
+### Update documentation
+
+Before creating the release, check if the documentation is up to date.
+This includes the internal package documentation created by Roxygen2
+(e.g., description of functions) as well as the user-facing example
+scripts, vignettes and README file.
+
+To update the **internal documentation**, run:
 
 ``` r
 devtools::document()
-devtools::test()
+```
+
+The **vignettes** (in `vignettes/`) and **example scripts** (in
+`inst/examples/`) need to be checked manually and adapted to any
+user-facing changes to the package. Once they are up to date, please
+**render the Rmd files** of the example scripts and renew the HTML files
+in the `inst/examples/` folder.
+
+### Checks and Tests
+
+At the moment, **testing** is done manually by comparing the results of
+the current version to results of the previous version using example
+NEPS data. In the future, automatic tests based on simulated data shall
+replace the manual tests. If bugs are found, they are fixed with the
+usual procedure using branches and pull requests. Remember to update the
+documentation once more if there have been any relevant changes (e.g.,
+to function arguments).
+
+Once all results are reproduced, please **run all automatic tests and
+checks** using the following commands:
+
+``` r
 devtools::check()
+devtools::test()
 ```
 
 ### Create Release
 
-Once all checks and tests pass, you can create a new release in five
+Once all checks and tests pass, you can create a new release in six
 steps:
 
 1.  **Update the DESCRIPTION and** **CITATION file** by changing the
     package version number and potentially adding new contributors as
-    package authors or new features in the package description. The
-    **version number** is given in the format vX.Y.Z. Change…
+    package authors or new features in the package description. Also add
+    or update the `Date:` field in DESCRIPTION with the release date.
+    CITATION reads the version and the year from DESCRIPTION but lists
+    the authors itself, so new authors have to be added in both files.
+    The **version number** is given in the format vX.Y.Z. Change…
     1.  **X** for **breaking changes** (i.e., code is no longer backward
         compatible)
     2.  **Y** for **minor changes** (i.e., implemented new features, but
@@ -192,8 +231,9 @@ git push --tags
 
 5.  **Create a release** on GitHub: In the GitHub repository, go to
     “Releases”. There, select your newly created tag “v.X.Y.Z”. Select
-    “create new release” and add changes since last release as release
-    notes.
+    “create new release” and copy the section of this version from
+    `NEWS.md` as release notes (if there is no `NEWS.md` yet, add the
+    changes since the last release as release notes).
 
 6.  **Create a binary TAR-Ball** and upload it to the release page (only
     this file includes the vignettes):
