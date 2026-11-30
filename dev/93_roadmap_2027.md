@@ -199,6 +199,10 @@ Status: planned
   PR, approved by the co-authors (as decided)
 - #225 merge `inst/NEPSroutines.bib` (vignettes) into the report
   bibliography and rename it to `references.bib`; after #129
+- #227 `survey_paper.qmd`: text written for one domain or cohort (SC3
+  reading, paper-based, reading/mathematics rotation) prints in every report
+- #228 consistent citation style in the report bibliography ("No." in report
+  numbers, title case, initials); after #225
 - #195 outdated `TblPars()` footnote on percent correct for polytomous
   items, which never prints (as decided; found in the review of #177)
 
