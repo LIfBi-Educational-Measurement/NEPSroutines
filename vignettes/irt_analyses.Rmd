@@ -174,8 +174,8 @@ In the reading test in NEPS study B129, there was a difficult and an easy test b
 also included common items. For the IRT analyses, it is therefore
 important that the data.frames `resp` and `vars` include the logical
 variables `easy`, `difficult`, and `common`, and that `vars`
-additionally contains the group-specific analysis variables (see the section
-*Groupings* in the vignette `package_introduction`).
+additionally contains the group-specific analysis variables (see Section
+*Create Group Variables* in vignette `prepare_data`).
 
 Example code:
 
