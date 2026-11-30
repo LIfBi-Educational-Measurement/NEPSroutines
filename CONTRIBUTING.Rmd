@@ -88,6 +88,8 @@ devtools::check()
 
 Vignettes (in `vignettes/`) and example scripts (in `inst/examples/`) need to be changed manually. Please render the example scripts if any changes were made and place the resulting HTML files in the `inst/examples/` folder.
 
+Keep the documentation short and easy to scan. Describe what users need, not every detail. This applies especially to text written with AI tools, which tend to write a lot. The documentation must stay usable without AI; if it is too long, people stop reading it.
+
 If all checks and tests pass and the documentation is up to date, then push the commits to the GitHub repository.
 
 ```{bash}
