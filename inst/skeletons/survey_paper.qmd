@@ -62,7 +62,7 @@ The analyses summarized in this report are based on the data available at some p
 
 # Testing {{Domain}} Competence
 
-The framework and test development for the {{domain}} test are described in {{ifre}}Gehrer and Artelt [-@Gehrer2013b] and @Gehrer2013a{{/ifre}}{{ifma}}@Neumann2013 and @Ehmke2009{{/ifma}}{{ifdc}}@Lockl2026{{/ifdc}}. In the following, several aspects of the {{domain}} test are described that are important for understanding the scaling results presented in this report.
+The framework and test development for the {{domain}} test are described in {{ifre}}Gehrer and Artelt [-@Gehrer2013b] and @Gehrer2013a{{/ifre}}{{ifma}}@Neumann2013 and @Ehmke2009{{/ifma}}{{ifdc}}@Lockl2027{{/ifdc}}. In the following, several aspects of the {{domain}} test are described that are important for understanding the scaling results presented in this report.
 
 ## Conceptual Framework {#sec-framework}
 
