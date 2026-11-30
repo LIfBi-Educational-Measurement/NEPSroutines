@@ -197,6 +197,8 @@ Status: planned
 - #124 add SK and RS missing types (as decided)
 - #129 fix the `survey_paper.bib` template: corrections with sources in a
   PR, approved by the co-authors (as decided)
+- #225 merge `inst/NEPSroutines.bib` (vignettes) into the report
+  bibliography and rename it to `references.bib`; after #129
 - #195 outdated `TblPars()` footnote on percent correct for polytomous
   items, which never prints (as decided; found in the review of #177)
 
