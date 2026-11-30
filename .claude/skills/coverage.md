@@ -74,4 +74,3 @@ install.packages("covr")
 
 - Coverage is calculated by running tests and tracking which lines execute
 - Low coverage files are priorities for test development
-- See `dev/81_test_suite_enhancement_plan.md` for test priorities
