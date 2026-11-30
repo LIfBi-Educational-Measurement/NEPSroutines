@@ -87,7 +87,7 @@ interchangeable:
 
 **RoxygenNote version mismatch**: If installed roxygen2 version doesn't match `RoxygenNote` in DESCRIPTION, `devtools::check()` won't re-document. Update `RoxygenNote` in DESCRIPTION to match installed version before running `devtools::document()`.
 
-**WrightMap/sfsmisc in Suggests**: they are reached only through TAM (`TAM::IRT.WrightMap()` in `wright_map()`; `sfsmisc::QUnif()` when `snodes > 0`, the default in `conduct_dim_analysis()`), so they sit in Suggests to avoid the "declared Imports not used" NOTE. Suggests does not guarantee installation: pair any such move with a `requireNamespace()` guard in the calling function, or users get an opaque error from inside TAM.
+**WrightMap/sfsmisc in Suggests**: they are reached only through TAM (`TAM::IRT.WrightMap()` in `wright_map()`; `sfsmisc::QUnif()` when `snodes > 0`, the default in `conduct_dim_analysis()`), so they sit in Suggests to avoid the "declared Imports not used" NOTE. Suggests does not guarantee installation: pair any such move with a `requireNamespace()` guard in the calling function, or users get an opaque error from inside TAM. A dependency reached only through another package is still yours to guard if that package merely Suggests it.
 
 ### CI test failures (2026-02-20)
 
@@ -107,6 +107,6 @@ interchangeable:
 
 ### Asserting on IRT results (2026-08-06)
 
-**Aggregate statistics can be blind to the regression that matters**: `wle_rel` is unchanged if WLEs are permuted, shifted or sign-flipped, so it does not guard against abilities being attached to the wrong persons. Compare the WLEs matched on `pid`, and assert `pid` equals `resp$ID_t[resp[[valid]]]` against the input data (see `expect_wle_equal()` in `test-irt_analyses.R`). Before relying on a summary statistic, check which changes leave it invariant.
+**Aggregate statistics can be blind to the regression that matters**: `wle_rel` is unchanged if WLEs are permuted, shifted or sign-flipped, so it does not guard against abilities being attached to the wrong persons. `irt_model()` filters persons with `only_valid()` before passing `ID_t` as `pid`, so such a misalignment would go unnoticed. Compare the WLEs matched on `pid`, and assert `pid` equals `resp$ID_t[resp[[valid]]]` against the input data, so the check survives regenerating the fixture (see `expect_wle_equal()` in `test-irt_analyses.R`). Before relying on a summary statistic, check which changes leave it invariant.
 
-**Not every value in `$steps` comes from TAM**: the last step of each item is filled from the sum-zero constraint and the cells are formatted strings. Assert that each item's steps sum to zero instead of comparing strings; if the cells are ever rounded to `digits` (see #154), loosen the tolerance to about 5e-4.
+**Not every value in `$steps` comes from TAM**: the last step of each item is the negative sum of the rounded steps shown (#154), and the cells are formatted strings. Compare the parsed estimates with the fixture and assert that each item's steps sum to zero; do not compare the strings.

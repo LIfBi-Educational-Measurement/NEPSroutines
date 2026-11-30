@@ -58,7 +58,6 @@ When the user invokes `/coverage`:
 | data_preparation.R | ~10% | Needs work |
 | irt_analyses.R | 0% | Critical gap |
 | dif_analysis.R | 0% | Critical gap |
-| linking.R | 0% | Critical gap |
 | create_scores.R | 0% | Critical gap |
 | mv_item.R | 0% | Critical gap |
 | mv_person.R | 0% | Critical gap |
