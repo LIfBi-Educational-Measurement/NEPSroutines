@@ -120,7 +120,7 @@ NEPSroutines::mv_person(
 ```
 
 Information on the individual function arguments can be obtained via the
-help function (`?mvp_analysis`).
+help function (`?mv_person`).
 
 ### Minor Functions
 
@@ -217,7 +217,7 @@ NEPSroutines::mv_item(
 ```
 
 Information on the individual function arguments can be obtained via the
-help function (`?mvi_analysis`).
+help function (`?mv_item`).
 
 ### Minor Functions
 

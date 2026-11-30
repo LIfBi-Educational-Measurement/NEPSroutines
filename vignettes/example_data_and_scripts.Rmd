@@ -79,10 +79,8 @@ Each file is a list containing the two data sets `resp` and `vars`. For each fil
 
 ## Example scripts 
 
-For each data set, an example scaling script in RMD (R Markdown) format
-and its HTML output reporting the results are available. Please note that
-the example scripts don't include data preparation in this package
-version. 
+For each data set, a data preparation script and a scaling script in
+RMD (R Markdown) format are available, each with its HTML output.
 
 You can get a list of all available scripts and outputs with:
 

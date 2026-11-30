@@ -40,7 +40,7 @@ in the same way as in the Rasch or PCM analysis. Even if different test
 booklets exist, all WLEs are calculated based on a jointly scaled model
 (i.e., not separately by test booklet). If a rotation design is present,
 a correction is applied in the cross-sectional estimation to obtain
-unbiased ability estimates. For this purpose, the argument `facet` must
+unbiased ability estimates. For this purpose, the argument `rotation` must
 be specified accordingly.
 
 For the estimation of cross-sectional WLEs, fixed item parameters can be
@@ -112,7 +112,7 @@ scores <- NEPSroutines::create_scores(
   vars = vars,
   scoring = "scoring",
   score_name = "reg7",
-  facet = NULL,
+  rotation = NULL,
   select = "mixed",
   valid = "valid",
   wle = TRUE,
