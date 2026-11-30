@@ -205,4 +205,14 @@ When adding a new package dependency:
 
 ## Using AI for Package Development
 
-*Here we could add rules / guidelines for incorporating AI in package development.*
+AI tools may be used for code, tests and documentation. The following rules apply:
+
+- Never give real NEPS data to AI tools. Use only simulated or example data (e.g., `tests/testthat/fixtures/`).
+
+- You are responsible for code and text written with AI. Check it before you open a pull request.
+
+- Mark AI-written pull requests, comments and commits (e.g., with the name of the AI tool and model).
+
+- An AI review does not replace the approval of a pull request by a person.
+
+- Keep AI-written documentation short (see *Documentation Workflow*).
