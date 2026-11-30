@@ -52,7 +52,7 @@ item response theory, scaling, {{domain}} competence, scientific use file
 
 # Introduction
 
-The National Educational Panel Study (NEPS)[^1] measures different competencies coherently across the lifespan. These include, among others, reading competence, mathematical competence, and domain-general cognitive functioning. An overview of the competencies measured in the NEPS is given by @Weinert2019 and @Fuss2025. Most of the administered competence tests are developed specifically for use in the NEPS and are therefore routinely evaluated using psychometric models based on item response theory [IRT, see @Pohl2012a].
+The National Educational Panel Study (NEPS)[^1] measures different competencies coherently across the lifespan. These include, among others, reading competence, mathematical competence, and domain-general cognitive functioning. An overview of the competencies measured in the NEPS is given by @Weinert2019 and @Fuss2024. Most of the administered competence tests are developed specifically for use in the NEPS and are therefore routinely evaluated using psychometric models based on item response theory [IRT, see @Pohl2012a].
 
 [^1]: <https://www.neps-data.de>
 
@@ -62,7 +62,7 @@ The analyses summarized in this report are based on the data available at some p
 
 # Testing {{Domain}} Competence
 
-The framework and test development for the {{domain}} test are described in {{ifre}}Gehrer and Artelt [-@Gehrer2013b]and @Gehrer2013a{{/ifre}}{{ifma}}@Neumann2013 and @Ehmke2009{{/ifma}}{{ifdc}}@Lockl2026{{/ifdc}}. In the following, several aspects of the reading test are described that are important for understanding the scaling results presented in this report.
+The framework and test development for the {{domain}} test are described in {{ifre}}Gehrer and Artelt [-@Gehrer2013b] and @Gehrer2013a{{/ifre}}{{ifma}}@Neumann2013 and @Ehmke2009{{/ifma}}{{ifdc}}@Lockl2026{{/ifdc}}. In the following, several aspects of the {{domain}} test are described that are important for understanding the scaling results presented in this report.
 
 ## Conceptual Framework {#sec-framework}
 
@@ -337,7 +337,7 @@ TblSteps(pars)
 
 ### Test Targeting and Reliability
 
-Test targeting focuses on comparing the item difficulties with the person abilities (WLEs) to evaluate the appropriateness of the test for the specific target population. Because some items in the {{domain}} test were polytomous, we calculated Thurstonian thresholds for each response category [@Adams2023]. These indicate the location on the latent dimension where the probability of scoring above the threshold is 50%. This is similar to the item difficulties of dichotomous items. In @fig-test-targeting, the item difficulties of the {{domain}} items and the ability of the respondents are plotted on the same scale. The distribution of respondents’ estimated abilities is plotted on the left, while the distribution of the category thresholds is plotted on the right.
+Test targeting focuses on comparing the item difficulties with the person abilities (WLEs) to evaluate the appropriateness of the test for the specific target population. Because some items in the {{domain}} test were polytomous, we calculated Thurstonian thresholds for each response category [@Adams2022]. These indicate the location on the latent dimension where the probability of scoring above the threshold is 50%. This is similar to the item difficulties of dichotomous items. In @fig-test-targeting, the item difficulties of the {{domain}} items and the ability of the respondents are plotted on the same scale. The distribution of respondents’ estimated abilities is plotted on the left, while the distribution of the category thresholds is plotted on the right.
 
 ```{r}
 #| fig-cap: "Test Targeting"
@@ -497,7 +497,7 @@ In conclusion, the test had satisfactory psychometric properties that allowed th
 
 ## Naming Conventions
 
-The SUF for the starting cohort contains `r sum(vars$mixed)` items, of which `r sum(vars$mixed & vardef$dich)` were scored dichotomously (multiple-choice items) with 0 indicating an incorrect response and 1 indicating a correct response. The remaining items were scored as polytomous variables (complex multiple choice and matching items) that are marked with a ‘s_c’ at the end of the variable names. Further details on the naming conventions of the variables can be found in @Fuss2025.
+The SUF for the starting cohort contains `r sum(vars$mixed)` items, of which `r sum(vars$mixed & vardef$dich)` were scored dichotomously (multiple-choice items) with 0 indicating an incorrect response and 1 indicating a correct response. The remaining items were scored as polytomous variables (complex multiple choice and matching items) that are marked with a ‘s_c’ at the end of the variable names. Further details on the naming conventions of the variables can be found in @Fuss2024.
 
 ## Linking of the Competence Tests
 
@@ -505,7 +505,7 @@ The SUF for the starting cohort contains `r sum(vars$mixed)` items, of which `r 
 
 ## {{Domain}} Scores
 
-In the SUF, manifest reading competence scores are provided in the form of WLEs ({{ifre}}re{{/ifre}}{{ifma}}ma{{/ifma}}{{ifdc}}dc{{/ifdc}}g5_sc1) including their respective standard errors ({{ifre}}re{{/ifre}}{{ifma}}ma{{/ifma}}{{ifdc}}dc{{/ifdc}}g5_sc2). The WLE scores were also corrected for the position of the {{domain}} test within the test battery. As a result, the WLE scores in Starting Cohort {{sc}} are linked to the scale Wave 1 of Starting Cohort {{sc}}, thus allowing comparisons between grades.
+In the SUF, manifest {{ifre}}reading competence{{/ifre}}{{ifma}}mathematical competence{{/ifma}}{{ifdc}}digital competence{{/ifdc}} scores are provided in the form of WLEs ({{ifre}}re{{/ifre}}{{ifma}}ma{{/ifma}}{{ifdc}}dc{{/ifdc}}g5_sc1) including their respective standard errors ({{ifre}}re{{/ifre}}{{ifma}}ma{{/ifma}}{{ifdc}}dc{{/ifdc}}g5_sc2). The WLE scores were also corrected for the position of the {{domain}} test within the test battery. As a result, the WLE scores in Starting Cohort {{sc}} are linked to the scale Wave 1 of Starting Cohort {{sc}}, thus allowing comparisons between grades.
 
 The R syntax for estimating the WLEs is provided in Appendix B. In the IRT scaling model, all polytomous variables were scored as 0.5 for each category. No WLEs were estimated for respondents who did not participate in the {{domain}} test or who did not provide enough valid responses. The value of the WLE and the corresponding standard error for these persons are denoted as not-determinable missing values. Alternatively, users interested in examining latent relationships can either include the measurement model in their analyses or estimate plausible values. Plausible values for the {{domain}} test can be estimated using the R package *NEPSscaling*[^4] [@Scharl2020; @Scharl2022].
 
