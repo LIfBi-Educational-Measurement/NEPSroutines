@@ -187,6 +187,7 @@ Status: planned
 - #160 unnamed `position` vector with grouping in `mvi_analysis()`
 - #161 warn when response codes are not covered by `mvs`
 - #139 DIF with factor variables
+- #231 `Setup()` fails when the target folder does not exist
 
 **WP 1.3: Docs and housekeeping** (due 2027-03-05)
 
