@@ -12,7 +12,6 @@ NEPSroutines is an R package for scaling NEPS (National Educational Panel Study)
 | `R/data_preparation.R` | Data validation and preparation |
 | `R/dif_analysis.R` | Differential item functioning |
 | `R/dimensionality_analysis.R` | Dimensionality testing |
-| `R/linking.R` | Cross-wave parameter linking |
 | `R/utils.R` | Utility and validation functions |
 | `R/technical_report_*.r` | Quarto report generation |
 
@@ -21,7 +20,6 @@ NEPSroutines is an R package for scaling NEPS (National Educational Panel Study)
 - `irt_analysis()` - Main IRT analysis entry point
 - `dif_analysis()` - DIF testing
 - `dim_analysis()` - Dimensionality analysis
-- `linking()` - Parameter linking across waves
 - `mv_item()`, `mv_person()` - Missing value analysis
 - `prepare_resp()` - Data preparation
 - `create_scores()`, `create_suf()` - Score generation
@@ -89,15 +87,15 @@ interchangeable:
 
 **RoxygenNote version mismatch**: If installed roxygen2 version doesn't match `RoxygenNote` in DESCRIPTION, `devtools::check()` won't re-document. Update `RoxygenNote` in DESCRIPTION to match installed version before running `devtools::document()`.
 
-**WrightMap/sfsmisc in Imports**: These packages were declared in Imports but never called with `::` from this package, which triggers the "All declared Imports should be used" NOTE. They belong in Suggests — but Suggests does *not* guarantee installation, and both are still required at runtime on default code paths: `TAM::IRT.WrightMap()` (used by `wright_map()`) calls `WrightMap::wrightMap()`, and `TAM::tam.mml()` with `snodes > 0` and TAM's default `QMC = TRUE` calls `sfsmisc::QUnif()` (`conduct_dim_analysis()` defaults to `snodes = 5000`). Any move from Imports to Suggests must therefore be paired with a `requireNamespace()` guard at the calling function; otherwise users hit an opaque error raised from inside TAM. General rule: a dependency reached only transitively is still yours to guard if the intermediate package merely Suggests it.
+**WrightMap/sfsmisc in Suggests**: they are reached only through TAM (`TAM::IRT.WrightMap()` in `wright_map()`; `sfsmisc::QUnif()` when `snodes > 0`, the default in `conduct_dim_analysis()`), so they sit in Suggests to avoid the "declared Imports not used" NOTE. Suggests does not guarantee installation: pair any such move with a `requireNamespace()` guard in the calling function, or users get an opaque error from inside TAM. A dependency reached only through another package is still yours to guard if that package merely Suggests it.
 
 ### CI test failures (2026-02-20)
 
-**MASS not available in R CMD check tests**: MASS is a "recommended" R package but CDM uses it as an undeclared soft dependency (`CDM:::CDM_require_namespace("MASS")`). In R CMD check clean environments, MASS is absent from the transitive dependency tree, causing tests that call IRT functions to fail with "Package 'MASS' is needed". Fix: add `MASS` to `Suggests` in DESCRIPTION (ensures installation) AND add `skip_if_not_installed("MASS")` before affected test sections as a safety guard. Affected tests: `test-data_preparation.R` (pc_scoring with impute=TRUE), `test-distractor_analysis.R` (dis_analysis with use_wle=TRUE), `test-utils.R` (order_xsi_fixed), `test-irt_analyses.R` (all blocks).
+**MASS not available in R CMD check tests**: CDM (via TAM) needs MASS without declaring it, so tests calling IRT functions fail in clean environments. Fix: keep `MASS` in Suggests and put `skip_if_not_installed("MASS")` before the affected test blocks.
 
-**IRT fixtures store rounded summary tables**: The `irt_*.rds` fixtures in `tests/testthat/fixtures/` were generated when the `digits` argument of `irt_analysis()` defaulted to 2; it is now 3. The `summary` and `steps` tables in those fixtures therefore differ from current output by up to half a unit in the last fixture decimal (max 0.005), even though the estimates themselves are unchanged. This is a formatting difference, not drift: `model.*pl$mod$xsi`, `$se.xsi` and `model_fit` still match the fixtures exactly. Assert regressions against the unrounded model objects rather than against the rounded `summary` table.
+**IRT fixtures store rounded summary tables**: the `irt_*.rds` fixtures were made with `digits = 2` (now 3), so their `summary` and `steps` tables differ from current output by up to 0.005. Assert regressions against the unrounded model objects (`xsi`, `se.xsi`, `model_fit`), not the rounded tables.
 
-**macOS CI: magick::image_graph() crash (SIGABRT)**: On macOS ARM64 GitHub Actions runners, calling `magick::image_graph()` + ggplot2 text rendering (`annotate("text", ...)`) causes a C-level abort (Abort trap: 6 / SIGABRT) due to missing FreeType fonts. This is NOT a catchable R error — it crashes the entire R process. Do NOT try to probe for this with `tryCatch`. Fix: add `skip_on_os("mac")` for any test that calls `Fig()` with a footnote, or `FigWrightMap()` (which always adds a footnote). Basic `magick::image_read/crop/scale` without text rendering works fine on macOS.
+**macOS CI: magick::image_graph() crash (SIGABRT)**: on macOS ARM64 runners, text rendering into `magick::image_graph()` aborts the R process (missing FreeType fonts); `tryCatch` cannot catch it. Fix: `skip_on_os("mac")` for tests calling `Fig()` with a footnote or `FigWrightMap()`.
 
 ### Finding polytomous items (2026-11-27)
 
@@ -105,10 +103,10 @@ interchangeable:
 
 ### Editing CONTRIBUTING (2026-11-26)
 
-**Knitting `CONTRIBUTING.Rmd` reformats the whole `CONTRIBUTING.md`**: `CONTRIBUTING.md` is knitted from `CONTRIBUTING.Rmd` (`output: github_document`), but `rmarkdown::render()` with the local Pandoc version indents every list differently (`-   ` instead of `- `) and rewraps paragraphs. A three-paragraph edit came out as about 80 changed lines, which hides the real change from the reviewer. Fix: edit the `.Rmd`, then make the same edit in the `.md` by hand, matching its existing wrapping at 72 columns, and check with `git diff --stat` that only the intended lines changed. Re-knit the whole file only in a PR whose purpose is the reformat.
+**Knitting `CONTRIBUTING.Rmd` reformats the whole `CONTRIBUTING.md`** (local Pandoc changes list indents and wrapping). Fix: edit the `.Rmd`, make the same edit in the `.md` by hand (wrapped at 72 columns) and check `git diff --stat`. Re-knit only in a PR meant for the reformat.
 
 ### Asserting on IRT results (2026-08-06)
 
-**Aggregate statistics can be blind to the regression that matters**: `wle_rel` is `1 - mean(error^2) / var(theta)`. Being a variance ratio, it is *exactly* unchanged if theta is permuted across persons, shifted by a constant, or sign-flipped — only a rescaling moves it. A permutation is the failure that matters most here, because `irt_model()` filters persons through `only_valid()` before passing `ID_t` to TAM as `pid`, so a misalignment would attach abilities to the wrong persons while every reported number stayed plausible. Comparing `wle_rel` to a fixture therefore does not cover person parameters. Compare the WLEs themselves, matched on `pid` rather than row position, and assert separately that `pid` equals `resp$ID_t[resp[[valid]]]` — check that against the input data, not the fixture, so it survives a fixture regeneration. See `expect_wle_equal()` in `test-irt_analyses.R`. The general lesson: before trusting a summary statistic as a regression guard, work out which mutations leave it invariant.
+**Aggregate statistics can be blind to the regression that matters**: `wle_rel` is unchanged if WLEs are permuted, shifted or sign-flipped, so it does not guard against abilities being attached to the wrong persons. `irt_model()` filters persons with `only_valid()` before passing `ID_t` as `pid`, so such a misalignment would go unnoticed. Compare the WLEs matched on `pid`, and assert `pid` equals `resp$ID_t[resp[[valid]]]` against the input data, so the check survives regenerating the fixture (see `expect_wle_equal()` in `test-irt_analyses.R`). Before relying on a summary statistic, check which changes leave it invariant.
 
-**Not every value in `$steps` comes from TAM**: `steps_analysis()` fills the last step of each item from the sum-zero constraint (`-sum` of the others), so those cells have no counterpart in `model.pcm$mod$xsi` and are not covered by asserting on `xsi`. The cells are also pre-formatted strings combining the estimate and its SE, whose text depends on `digits`. Assert the constraint (each item's steps sum to zero) rather than the rendered strings: it holds at any `digits` and is independent of how the SE is formatted. Note the tolerance is only safe because the cell is built with `format(..., nsmall = digits)`, which sets minimum decimals without rounding — if that cell is ever changed to round to `digits` (see #154), residuals grow to ~5e-4 and the tolerance needs loosening to match.
+**Not every value in `$steps` comes from TAM**: the last step of each item is the negative sum of the rounded steps shown (#154), and the cells are formatted strings. Compare the parsed estimates with the fixture and assert that each item's steps sum to zero; do not compare the strings.

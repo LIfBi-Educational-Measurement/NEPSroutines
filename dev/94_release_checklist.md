@@ -6,23 +6,6 @@ steps in "Create Release" in `CONTRIBUTING.md`. The release workflow in
 `CONTRIBUTING.md` applies; this checklist adds the checks to it. Releases are
 created by the admins, as `CONTRIBUTING.md` says.
 
-**Proposed for `CONTRIBUTING.md`.** Some rules this checklist relies on are
-not yet part of the release workflow in `CONTRIBUTING.md`. They are proposed
-in a separate PR and apply once the admins have agreed to them:
-
-- Copy this checklist into the release milestone or a release-prep issue and
-  tick the items there.
-- Code freeze: from the code freeze until the release, only fixes found by
-  this checklist are merged into `main`; work for the next release waits on
-  its branches.
-- In step 1 of "Create Release", also add or update `Date:` in
-  `DESCRIPTION`; new authors go into both `DESCRIPTION` and
-  `inst/CITATION`. (Step 1 already edits these files, so the checklist items
-  on them apply now; the proposal only writes this down in
-  `CONTRIBUTING.md`.)
-- The release notes of the GitHub release (step 5 of "Create Release") are
-  copied from `NEWS.md`.
-
 The items under "Release notes and version" are ticked while doing step 1 of
 "Create Release", which is where the version is bumped.
 
@@ -66,8 +49,7 @@ There are three scopes:
 **Release notes and version**
 
 - [ ] `NEWS.md` lists all user-facing changes of this release. The text of
-      the GitHub release is copied from it, once the admins have agreed (see
-      above).
+      the GitHub release is copied from it.
 - [ ] The version is bumped in `DESCRIPTION` (`inst/CITATION` reads it from
       there) and matches the `NEWS.md` heading and the planned tag.
 - [ ] `Date:` in `DESCRIPTION` is added or updated to the release date, so the
