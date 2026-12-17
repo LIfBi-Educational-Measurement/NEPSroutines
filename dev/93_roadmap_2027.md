@@ -214,6 +214,9 @@ Status: in progress
   reading, paper-based, reading/mathematics rotation) prints in every report
 - #228 consistent citation style in the report bibliography ("No." in report
   numbers, title case, initials); after #225
+- #237 help pages of the example data: `t400500` range (0 to 10, not 1 to
+  10) and `booklet2` listed twice for `ex3` and `dat3` (found in the review
+  of #236)
 - #195 outdated `TblPars()` footnote on percent correct for polytomous
   items, which never prints (as decided; found in the review of #177; done
   in #218)
