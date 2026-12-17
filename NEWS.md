@@ -63,10 +63,11 @@
 * `citation("NEPSroutines")` now lists all five authors, in the order of
   `DESCRIPTION`, and prints the year again (#203).
 * The report bibliography (`survey_paper.bib`) was corrected against DOIs,
-  publisher pages and the NEPS Survey Paper list. Four citation keys changed:
+  publisher pages and the NEPS Survey Paper list. Five citation keys changed:
   `Adams2023` to `Adams2022`, `Gnambs2024a`/`b` to `Gnambs2025a`/`b`,
-  `Lockl2026` to `Lockl2027` and `Senkbeil2026` to `Senkbeil2027`. Update
-  them in existing reports that cite them (#217, closes #129).
+  `Lockl2026` to `Lockl2027` and `Senkbeil2026` to `Senkbeil2027`. Existing
+  reports keep their own copy of the file; update the keys only if you
+  replace it with the new version (#217, closes #129).
 
 ## Documentation
 

@@ -149,11 +149,11 @@ Status: in progress (only #185 open)
 - #152 `TblCode()` `tam.fit()` mismatch, plus the "Monte Carlo" wording in
   `vignettes/dimensionality_analyses.Rmd`; regenerating the stale ex2
   fixtures is split out as #179 (WP 2.1). Done in #192.
-- #185 how to prepare the school variable: the vignette says that the
-  categories depend on the study and domain; `dat1` and `dat2` stay as they
-  are (tgnambs agreed; waiting for j-welling). Their value labels do not
-  match the coding in `data-raw/ex.R`; options are in the issue (open).
-  Moved here from WP 1.3, following the milestone
+- #185 how to prepare the school variable: the vignette will say that the
+  categories depend on the study and domain (PR #236, open); `dat1` and
+  `dat2` stay as they are (tgnambs agreed; waiting for j-welling). Their
+  value labels do not match the coding in `data-raw/ex.R`; options are in
+  the issue (open). Moved here from WP 1.3, following the milestone
 - #177 printed IRT summary still says "within dichotomous items" for the
   percentage of correct responses, which also covers polytomous items since
   v1.3.0 (done in #196)
@@ -206,8 +206,8 @@ Status: in progress
 - #162 data preparation in the example scripts (done in #184)
 - #167 update README
 - #124 add SK and RS missing types (as decided)
-- #129 fix `survey_paper.bib` (PRs #217, #220): corrections with sources in a
-  PR, approved by the co-authors (as decided)
+- #129 fix `survey_paper.bib`: corrections with sources in a PR, approved by
+  the co-authors (as decided; done in #217)
 - #225 merge `inst/NEPSroutines.bib` (vignettes) into the report
   bibliography and rename it to `references.bib`; after #129
 - #227 `survey_paper.qmd`: text written for one domain or cohort (SC3
@@ -222,7 +222,7 @@ Status: in progress
   in #218)
 - Documentation check: guideline for short documentation (#221), `dev/`
   clean-up (#222) and wrong names in the vignettes (#223) done; proposals
-  for `CONTRIBUTING` in #224, waiting for j-welling
+  for `CONTRIBUTING` (#224) done in #233
 
 **Release v1.3.2** (2027-03-05 to 2027-03-19)
 
