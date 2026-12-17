@@ -227,7 +227,7 @@ resp$books <- ifelse(
 
 # Create labels for socio-demographic variables
 attr(resp$school, "labels") <- 
-  c(lower_schools = 0, intermediate_schools = 1, upper_schools = 2)
+  c(lower_schools = 0, upper_schools = 1, no_differentiation = 2)
 attr(resp$mig, "labels") <- 
   c(no_migration_background = 0, migration_background = 1)
 attr(resp$books, "labels") <- 

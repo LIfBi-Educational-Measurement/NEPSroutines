@@ -150,10 +150,10 @@ Status: in progress (only #185 open)
   `vignettes/dimensionality_analyses.Rmd`; regenerating the stale ex2
   fixtures is split out as #179 (WP 2.1). Done in #192.
 - #185 how to prepare the school variable: the vignette says that the
-  categories depend on the study and domain; `dat1` and `dat2` keep their
-  three categories, only their wrong value labels are corrected (tgnambs
-  agreed to the vignette change; waiting for j-welling). Moved here from
-  WP 1.3, following the milestone
+  categories depend on the study and domain; `dat1` and `dat2` stay as they
+  are (tgnambs agreed; waiting for j-welling). Their value labels do not
+  match the coding in `data-raw/ex.R`; options are in the issue (open).
+  Moved here from WP 1.3, following the milestone
 - #177 printed IRT summary still says "within dichotomous items" for the
   percentage of correct responses, which also covers polytomous items since
   v1.3.0 (done in #196)
