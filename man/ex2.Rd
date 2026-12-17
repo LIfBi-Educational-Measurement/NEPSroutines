@@ -13,7 +13,7 @@ A list with two data frames including the simulated responses
 \item{ID_t}{Unique identifier for respondent.}
 \item{sex}{Sex with 0 = male and 1 = female.}
 \item{mig}{Migrant background with 0 = no and 1 = yes.}
-\item{school}{School type with 0 = lower, 1 = intermediate, and 1 = upper.}
+\item{school}{School type with 0 = lower, 1 = intermediate, and 2 = upper.}
 \item{rotation}{Test position with 0 = first and 1 = second.}
 \item{mag12XXX_c}{Scored item responses 0 = incorrect and 1 = correct.}
 \item{mag12XXX}{Unscored item responses for simple multiple-choice items
