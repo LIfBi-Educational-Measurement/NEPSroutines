@@ -122,6 +122,9 @@ Settled before coding starts, so no work package waits for them.
   `Suggests` to `Imports`, or keep the current printing (open)
 - #210: whether DIF and other socio-demographic variables must be factors
   with named levels, or other variable types stay supported (open)
+- #234 weights in `hl_scoring()`, plus input scored as correct/incorrect:
+  ship in v1.3.3 (its milestone) although that release adds no features, or
+  move to v1.4.0; the draft still needs validation (open)
 - #112 `wright_map()`: decided 2026-11-27 (own ggplot2 implementation
   modelled on `ShinyItemAnalysis::ggWrightMap()` and citing it; no new
   dependency, WrightMap is dropped)
@@ -136,7 +139,7 @@ the systematic fixture work follows in WP 2.1.
 
 **WP 1.1: Report output correctness** (due 2027-01-15)
 
-Status: in progress (only #152 open)
+Status: in progress (only #185 open)
 
 - #131 Wright map footnote hardcodes "Table 5" (done in #182)
 - #142 `TblCode()` does not define the Rasch model (done in #186)
@@ -145,7 +148,12 @@ Status: in progress (only #152 open)
   the audit after #154; done in #190)
 - #152 `TblCode()` `tam.fit()` mismatch, plus the "Monte Carlo" wording in
   `vignettes/dimensionality_analyses.Rmd`; regenerating the stale ex2
-  fixtures is split out as #179 (WP 2.1). PR #192 waits for review
+  fixtures is split out as #179 (WP 2.1). Done in #192.
+- #185 how to prepare the school variable: the vignette will say that the
+  categories depend on the study and domain (PR #236, open); `dat1` and
+  `dat2` stay as they are (tgnambs agreed; waiting for j-welling). Their
+  value labels do not match the coding in `data-raw/ex.R`; options are in
+  the issue (open). Moved here from WP 1.3, following the milestone
 - #177 printed IRT summary still says "within dichotomous items" for the
   percentage of correct responses, which also covers polytomous items since
   v1.3.0 (done in #196)
@@ -186,6 +194,8 @@ Status: planned
   single DIF group and `dif_threshold` <= 0 (scope extended in the issue)
 - #160 unnamed `position` vector with grouping in `mvi_analysis()`
 - #161 warn when response codes are not covered by `mvs`
+- #235 `collapse_response_categories()` fails on an item without any valid
+  response; skip such items (the issue suggests a warning)
 - #139 DIF with factor variables
 - #231 `Setup()` fails when the target folder does not exist
 
@@ -194,25 +204,25 @@ Status: planned
 Status: in progress
 
 - #162 data preparation in the example scripts (done in #184)
-- #185 how to prepare the school variable, in the `prepare_data` vignette
-  and the example scripts `dat1` and `dat2` (tgnambs); proposal in the
-  issue, waiting for j-welling and tgnambs
 - #167 update README
 - #124 add SK and RS missing types (as decided)
-- #129 fix `survey_paper.bib` (PRs #217, #220): corrections with sources in a
-  PR, approved by the co-authors (as decided)
+- #129 fix `survey_paper.bib`: corrections with sources in a PR, approved by
+  the co-authors (as decided; done in #217)
 - #225 merge `inst/NEPSroutines.bib` (vignettes) into the report
   bibliography and rename it to `references.bib`; after #129
 - #227 `survey_paper.qmd`: text written for one domain or cohort (SC3
   reading, paper-based, reading/mathematics rotation) prints in every report
 - #228 consistent citation style in the report bibliography ("No." in report
   numbers, title case, initials); after #225
+- #237 help pages of the example data: `t400500` range (0 to 10, not 1 to
+  10) and `booklet2` listed twice for `ex3` and `dat3` (found in the review
+  of #236)
 - #195 outdated `TblPars()` footnote on percent correct for polytomous
   items, which never prints (as decided; found in the review of #177; done
   in #218)
 - Documentation check: guideline for short documentation (#221), `dev/`
   clean-up (#222) and wrong names in the vignettes (#223) done; proposals
-  for `CONTRIBUTING` in #224, waiting for j-welling
+  for `CONTRIBUTING` (#224) done in #233
 
 **Release v1.3.2** (2027-03-05 to 2027-03-19)
 
@@ -304,6 +314,8 @@ so it no longer has to be run by hand before each release.
   comparison, plus the team's real-data run.
 - Its release window moves WP 2.4 and 2.3a back by two weeks. WP 2.3b keeps
   its date because #96 moved to v1.5.0, and the v1.4.0 dates stay.
+- #234 (see the decision list) has this milestone, but is not planned in a
+  work package yet.
 
 **WP 2.4: Data preparation and validation** (due 2027-06-25)
 
