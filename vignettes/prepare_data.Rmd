@@ -352,9 +352,9 @@ resp$age <- NEPSroutines::calculate_age(
 
 ### Dichotomize Sociodemographic Variables
 
-Some DIF variables (e.g., age) still have more than two categories and
-therefore need to be dichotomized. The split criteria for
-dichotomization are:
+DIF variables may have two or more categories; with more than two, each
+pair of categories is compared. Variables with many values (e.g., age)
+are usually dichotomized. Common split criteria are:
 
 -   **School-leaving qualification**: no university entrance
     qualification (`0`) / university entrance qualification (`1`)
@@ -408,7 +408,7 @@ resp$difficult <- ifelse(resp$testlet == "B", TRUE, FALSE)
 
 ### Assign Labels for Variables
 
-To avoid confusion regarding the values of the dichotomous DIF
+To avoid confusion regarding the values of the DIF
 variables, labels should be assigned to the variables. This can be done
 very easily using the function `labelled()`. For example, the code for
 the migration background variable is as follows:
