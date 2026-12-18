@@ -107,15 +107,16 @@ following variables are particularly required:
 | **`ID_t`**       | A variable that contains the IDs of the       |
 |                  | persons.                                      |
 +------------------+-----------------------------------------------+
-| All              | - The variables must be numeric. All          |
-| sociodemographic |   variables used in the DIF analyses must be  |
-| and              |   dichotomous in {0, 1}. Non-inherently       |
-| methodological   |   dichotomous variables can be dichotomized,  |
-| variables        |   e.g. categorizing number of books at home   |
-| available per    |   into \> 100 books and \< 100 books.         |
-| test person      |   Variables used only for descriptive         |
-|                  |   analyses, e.g. age in schoolchildren, may   |
-|                  |   also be continuous.                         |
+| All              | - The variables must be numeric. Variables    |
+| sociodemographic |   used in the DIF analyses must be            |
+| and              |   categorical, e.g. in {0, 1} or, for school  |
+| methodological   |   type, {0, 1, 2}; with more than two groups, |
+| variables        |   each pair of groups is compared. Variables  |
+| available per    |   with many values are usually dichotomized,  |
+| test person      |   e.g. number of books at home into \> 100    |
+|                  |   books and \< 100 books. Variables used only |
+|                  |   for descriptive analyses, e.g. age in       |
+|                  |   schoolchildren, may also be continuous.     |
 |                  |                                               |
 |                  | - Missing values are defined as NA            |
 |                  |                                               |

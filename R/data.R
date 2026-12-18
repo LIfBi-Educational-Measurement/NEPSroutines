@@ -11,7 +11,7 @@
 #'   \item{ID_t}{Unique identifier for respondent.}
 #'   \item{sex}{Sex with 0 = male and 1 = female.}
 #'   \item{mig}{Migrant background with 0 = no and 1 = yes.}
-#'   \item{school}{School type with 0 = lower, 1 = intermediate, and 1 = upper.}
+#'   \item{school}{School type with 0 = lower, 1 = intermediate, and 2 = upper.}
 #'   \item{grk1..._c}{Scored item responses 0 = incorrect and 1 = correct.}
 #'   \item{grk1...}{Unscored item responses for simple multiple-choice items
 #'   with values of 1 to 4 representing the selected response option.}
@@ -50,7 +50,7 @@
 #'   \item{ID_t}{Unique identifier for respondent.}
 #'   \item{sex}{Sex with 0 = male and 1 = female.}
 #'   \item{mig}{Migrant background with 0 = no and 1 = yes.}
-#'   \item{school}{School type with 0 = lower, 1 = intermediate, and 1 = upper.}
+#'   \item{school}{School type with 0 = lower, 1 = intermediate, and 2 = upper.}
 #'   \item{rotation}{Test position with 0 = first and 1 = second.}
 #'   \item{mag12XXX_c}{Scored item responses 0 = incorrect and 1 = correct.}
 #'   \item{mag12XXX}{Unscored item responses for simple multiple-choice items
@@ -148,10 +148,10 @@
 #'   \item{ID_t}{Unique identifier for respondent.}
 #'   \item{sex}{Sex with 0 = male and 1 = female.}
 #'   \item{mig}{Migrant background with 0 = no and 1 = yes.}
-#'   \item{school}{School type with 0 = lower, 1 = intermediate, and 1 = upper.}
+#'   \item{school}{School type with 0 = lower, 1 = intermediate, and 2 = upper.}
 #'   \item{books}{Binary book count with 0 = less than 100, 1 = more than 100.}
 #'   \item{age}{Age in years.}
-#'   \item{t34005a}{Raw school variable with categories 1 to 6.}
+#'   \item{t34005a}{Raw number-of-books variable with categories 1 to 6.}
 #'   \item{t400500}{Raw migration variable with categories 1 to 10.}
 #'   \item{testy}{Test year.}
 #'   \item{testm}{Test month.}
@@ -195,10 +195,10 @@
 #'   \item{ID_t}{Unique identifier for respondent.}
 #'   \item{sex}{Sex with 0 = male and 1 = female.}
 #'   \item{mig}{Migrant background with 0 = no and 1 = yes.}
-#'   \item{school}{School type with 0 = lower, 1 = intermediate, and 1 = upper.}
+#'   \item{school}{School type with 0 = lower, 1 = intermediate, and 2 = upper.}
 #'   \item{books}{Binary book count with 0 = less than 100, 1 = more than 100.}
 #'   \item{age}{Age in years.}
-#'   \item{t34005a}{Raw school variable with categories 1 to 6.}
+#'   \item{t34005a}{Raw number-of-books variable with categories 1 to 6.}
 #'   \item{t400500}{Raw migration variable with categories 1 to 10.}
 #'   \item{testy}{Test year.}
 #'   \item{testm}{Test month.}
@@ -248,10 +248,9 @@
 #'   \item{ID_t}{Unique identifier for respondent.}
 #'   \item{sex}{Sex with 0 = male and 1 = female.}
 #'   \item{mig}{Migrant background with 0 = no and 1 = yes.}
-#'   \item{school}{School type with 0 = lower, 1 = intermediate, and 1 = upper.}
 #'   \item{books}{Binary book count with 0 = less than 100, 1 = more than 100.}
 #'   \item{age}{Age in years.}
-#'   \item{t34005a}{Raw school variable with categories 1 to 6.}
+#'   \item{t34005a}{Raw number-of-books variable with categories 1 to 6.}
 #'   \item{t400500}{Raw migration variable with categories 1 to 10.}
 #'   \item{testy}{Test year.}
 #'   \item{testm}{Test month.}
@@ -308,11 +307,9 @@
 #' \describe{
 #'   \item{ID_t}{Unique identifier for respondent.}
 #'   \item{sex}{Sex with 0 = male and 1 = female.}
-#'   \item{mig}{Migrant background with 0 = no and 1 = yes.}
-#'   \item{school}{School type with 0 = lower, 1 = intermediate, and 1 = upper.}
 #'   \item{books}{Binary book count with 0 = less than 100, 1 = more than 100.}
 #'   \item{age}{Age in years.}
-#'   \item{t34005a}{Raw school variable with categories 1 to 6.}
+#'   \item{t34005a}{Raw number-of-books variable with categories 1 to 6.}
 #'   \item{t400500}{Raw migration variable with categories 1 to 10.}
 #'   \item{testy}{Test year.}
 #'   \item{testm}{Test month.}
